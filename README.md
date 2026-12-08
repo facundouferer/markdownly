@@ -80,10 +80,21 @@ Descargá el instalador desde la [última versión](https://github.com/facundouf
 | macOS (Intel y Apple Silicon) | `Markdownly_x.y.z_universal.dmg` |
 | Windows 10/11 (64 bits) | `Markdownly_x.y.z_x64-setup.exe` |
 
-Los instaladores todavía no están firmados:
+Los instaladores no están firmados con un certificado pago, así que el sistema avisa la primera vez. Es esperable: el código es abierto y podés compilarlo vos mismo.
 
-- **macOS:** la primera vez, hacé clic derecho sobre la app → **Abrir**.
-- **Windows:** si aparece SmartScreen, elegí **Más información** → **Ejecutar de todos modos**. Si falta WebView2, el instalador lo descarga.
+**macOS** — si aparece *"No se abrió Markdownly: Apple no pudo verificar…"*:
+
+1. Arrastrá **Markdownly** a **Aplicaciones** e intentá abrirla una vez; en el aviso elegí **Listo**.
+2. Andá a **Ajustes del Sistema → Privacidad y seguridad**, bajá hasta el final y tocá **Abrir igualmente**.
+3. Confirmá con tu contraseña. A partir de ahí abre normalmente.
+
+O, desde la Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Markdownly.app
+```
+
+**Windows** — si aparece *"Windows protegió tu PC"* (SmartScreen), elegí **Más información** → **Ejecutar de todas formas**. Si falta WebView2, el instalador lo descarga.
 
 Para Linux, compilá desde el código (ver más abajo).
 
