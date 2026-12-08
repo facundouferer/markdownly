@@ -1,48 +1,118 @@
-# Markdownly
+<p align="center">
+  <img src="docs/capturas/icono.png" alt="Markdownly" width="112" />
+</p>
 
-Visor y editor de Markdown de escritorio (macOS, Windows, Linux), hecho con Rust + Tauri v2.
+<h1 align="center">Markdownly</h1>
 
-- **Modo Diseño** (por defecto): el documento renderizado y editable (WYSIWYG, Milkdown Crepe): tablas, tareas, código resaltado, Mermaid, fórmulas `$…$`/`$$…$$`, notas al pie e imágenes relativas. Escribí `/` para insertar bloques.
-- **Modo Código**: el markdown crudo (CodeMirror). Botón `</>` / 👁 o Ctrl/Cmd+E. Nunca hay vistas lado a lado.
-- **Barra lateral** con tres pestañas: Archivos (crear, renombrar, mover y enviar a la papelera con clic derecho), Esquema (títulos del documento) y Buscar (texto en toda la carpeta). Sin carpeta abierta muestra los recientes.
-- Buscar y reemplazar, apertura rápida difusa, modo lectura, modo sin distracciones, ancho de línea y tamaño de letra configurables, autoguardado opcional.
-- Pegar o arrastrar imágenes las copia a `assets/` junto al documento.
-- Exportar a PDF (A4) y a HTML autónomo, imprimir y copiar como HTML. Los márgenes de impresión y PDF se configuran en Preferencias (por defecto, A4 clásico: 2,5 cm arriba y abajo, 3 cm a los costados).
-- Abre `.md` con doble clic desde el sistema o arrastrándolos a la ventana; recarga el archivo si otro programa lo cambia.
-- Un archivo abierto y no modificado nunca se reescribe; los montos como `$ 45.000` se conservan tal cual.
-- Temas: Sistema, Claro, Oscuro, Nord y Sepia. El documento solo usa tipografía: sin colores ajenos al markdown.
-- Rust (Tauri) maneja archivos (guardado atómico, papelera), búsqueda, imágenes, render HTML para exportar y apertura desde el sistema.
+<p align="center">
+  <strong>Leé y editá Markdown tal como se va a ver.</strong><br />
+  Editor de escritorio para macOS, Windows y Linux, rápido y liviano, hecho con Rust.
+</p>
 
-Especificación completa: [docs/especificaciones.md](docs/especificaciones.md).
+<p align="center">
+  <a href="https://github.com/facundouferer/markdownly/releases/latest"><strong>⬇ Descargar la última versión</strong></a>
+</p>
 
-## Atajos
+![Markdownly en modo Diseño: el documento con tablas y tareas, y el panel de archivos de la carpeta](docs/capturas/01-diseno.png)
+
+## ¿Qué es Markdownly?
+
+Markdownly abre tus archivos `.md` y los muestra **formateados**: títulos, tablas, listas de tareas, código, diagramas y fórmulas. Y lo mejor: **podés escribir directamente sobre esa vista**, como en un procesador de texto, sin pelearte con asteriscos ni numerales.
+
+Cuando necesitás el texto crudo, un botón (o <kbd>Ctrl/Cmd</kbd>+<kbd>E</kbd>) te lleva al **modo Código**. Nunca hay dos paneles lado a lado: siempre ves una sola cosa, a pantalla completa.
+
+Tus archivos siguen siendo Markdown común: no hay formatos propios, cuentas ni nube. Lo que guardás se puede abrir con cualquier otro editor.
+
+## Lo que podés hacer
+
+### Escribir sobre el documento formateado
+
+Tablas, tareas con casillas, citas, notas al pie e imágenes se ven y se editan en el lugar. Escribí `/` para insertar un bloque (tabla, código, imagen, cita…). Pegá o arrastrá una imagen y Markdownly la copia a una carpeta `assets/` junto al documento.
+
+### Diagramas, fórmulas y código
+
+Los bloques **Mermaid** se dibujan como diagramas, las fórmulas `$…$` y `$$…$$` se muestran con **KaTeX** y el código tiene resaltado de sintaxis. Los montos como `$ 45.000` se respetan: no se confunden con fórmulas.
+
+![Diagrama Mermaid, fórmula matemática y código resaltado en el tema Oscuro](docs/capturas/02-diagramas.png)
+
+### Modo Código cuando lo necesitás
+
+El markdown crudo, con números de línea, resaltado y buscar y reemplazar. Los atajos de formato (negrita, cursiva, títulos, enlaces) funcionan en los dos modos.
+
+![El mismo documento en modo Código con el tema Nord](docs/capturas/03-codigo.png)
+
+### Trabajar con carpetas enteras
+
+Abrí una carpeta y tenés el árbol de archivos (crear, renombrar, mover y enviar a la papelera con clic derecho), el **esquema** de títulos del documento para saltar de sección y la **búsqueda** de texto en toda la carpeta. Con <kbd>Ctrl/Cmd</kbd>+<kbd>P</kbd> abrís cualquier archivo escribiendo parte de su nombre. El panel lateral se oculta con un clic cuando querés más espacio.
+
+### Exportar a PDF y HTML
+
+Generá un **PDF A4** con texto seleccionable, imprimí o exportá un **HTML** autónomo con los diagramas y las fórmulas incluidos. Los márgenes se configuran en Preferencias (por defecto, los de un A4 clásico: 2,5 cm arriba y abajo y 3 cm a los costados).
+
+![Panel de esquema del documento y Preferencias con los márgenes de PDF, en el tema Sepia](docs/capturas/04-esquema.png)
+
+### A tu gusto
+
+- Cinco temas: **Sistema, Claro, Oscuro, Nord y Sepia**.
+- Ancho de línea y tamaño de letra configurables.
+- Modo lectura (sin edición accidental) y modo sin distracciones a pantalla completa.
+- Autoguardado opcional.
+
+### Cuida tus archivos
+
+- Guarda de forma segura: nunca deja un archivo a medio escribir.
+- Si otro programa modifica el archivo, Markdownly lo recarga; y si tenés cambios sin guardar, te pregunta antes de pisar nada.
+- Un archivo que abriste y no tocaste nunca se reescribe.
+- Al borrar, los archivos van a la papelera del sistema.
+
+## Descargar e instalar
+
+Descargá el instalador desde la [última versión](https://github.com/facundouferer/markdownly/releases/latest):
+
+| Sistema | Archivo |
+|---|---|
+| macOS (Intel y Apple Silicon) | `Markdownly_x.y.z_universal.dmg` |
+| Windows 10/11 (64 bits) | `Markdownly_x.y.z_x64-setup.exe` |
+
+Los instaladores todavía no están firmados:
+
+- **macOS:** la primera vez, hacé clic derecho sobre la app → **Abrir**.
+- **Windows:** si aparece SmartScreen, elegí **Más información** → **Ejecutar de todos modos**. Si falta WebView2, el instalador lo descarga.
+
+Para Linux, compilá desde el código (ver más abajo).
+
+## Atajos de teclado
 
 | Atajo | Acción |
 |---|---|
-| Ctrl/Cmd+S | Guardar |
-| Ctrl/Cmd+O / Ctrl/Cmd+Shift+O | Abrir archivo / carpeta |
-| Ctrl/Cmd+P | Apertura rápida |
-| Ctrl/Cmd+N | Nuevo archivo |
-| Ctrl/Cmd+E | Alternar Diseño / Código |
-| Ctrl/Cmd+F | Buscar y reemplazar en el archivo |
-| Ctrl/Cmd+Shift+F | Buscar en la carpeta |
-| Ctrl/Cmd+B / I / K | Negrita / cursiva / enlace |
-| Ctrl/Cmd+1…6 | Título de nivel 1…6 |
-| Ctrl/Cmd+ + / − / 0 | Tamaño de letra |
-| Ctrl/Cmd+Shift+P | Imprimir |
-| Ctrl/Cmd+Shift+C | Copiar como HTML |
-| Ctrl/Cmd+\ | Mostrar/ocultar panel lateral |
-| F11 (Esc para salir) | Modo sin distracciones |
-| Ctrl/Cmd+clic en un enlace | Abrir el `.md` enlazado |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>S</kbd> | Guardar |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>O</kbd> / <kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> | Abrir archivo / carpeta |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>P</kbd> | Apertura rápida |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>N</kbd> | Nuevo archivo |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>E</kbd> | Alternar Diseño / Código |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>F</kbd> | Buscar y reemplazar en el archivo |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | Buscar en la carpeta |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>K</kbd> | Negrita / cursiva / enlace |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>1</kbd>…<kbd>6</kbd> | Título de nivel 1…6 |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd> | Tamaño de letra |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Imprimir |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | Copiar como HTML |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>\\</kbd> | Mostrar/ocultar panel lateral |
+| <kbd>F11</kbd> (<kbd>Esc</kbd> para salir) | Modo sin distracciones |
+| <kbd>Ctrl/Cmd</kbd>+clic en un enlace | Abrir el `.md` enlazado |
 
-## Requisitos
+## Para desarrolladores
+
+Markdownly usa **Tauri v2**: el núcleo en **Rust** maneja los archivos (guardado atómico, papelera), la búsqueda, las imágenes, la exportación y la apertura desde el sistema; la interfaz es **TypeScript** con [Milkdown Crepe](https://milkdown.dev) para el modo Diseño y [CodeMirror](https://codemirror.net) para el modo Código.
+
+### Requisitos
 
 - Node.js 20+
 - Rust estable (`rustup`)
 - Linux: `libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf`
 - Windows: WebView2 (viene con Windows 10/11) y Build Tools de Visual Studio
 
-## Desarrollo
+### Desarrollo
 
 ```sh
 npm install
@@ -51,15 +121,25 @@ npm test                    # tests del frontend
 cd src-tauri && cargo test  # tests de Rust
 ```
 
-## Compilar
+### Compilar
 
 ```sh
 npm run tauri build
 ```
 
-Genera el instalador de la plataforma actual en `src-tauri/target/release/bundle/`
-(`.app`/`.dmg` en macOS, `.msi`/`.exe` en Windows, `.deb`/`.AppImage`/`.rpm` en Linux).
+Genera el instalador de la plataforma actual en `src-tauri/target/release/bundle/`.
 
-Tauri no compila de forma cruzada en la práctica: para obtener las tres plataformas
-usá el workflow `.github/workflows/build.yml` (se dispara con un tag `v*` o manualmente)
-y crea un release borrador con todos los instaladores.
+Desde una Mac también se puede generar el instalador de Windows (`.exe`) con [cargo-xwin](https://github.com/rust-cross/cargo-xwin):
+
+```sh
+brew install nsis llvm
+rustup target add x86_64-pc-windows-msvc
+cargo install --locked cargo-xwin
+npm run tauri build -- --runner cargo-xwin --target x86_64-pc-windows-msvc
+```
+
+La especificación completa de funciones está en [docs/especificaciones.md](docs/especificaciones.md).
+
+## Licencia
+
+© 2026 Markdownly. Todos los derechos reservados.
