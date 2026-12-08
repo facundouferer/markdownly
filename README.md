@@ -7,7 +7,7 @@ Visor y editor de Markdown de escritorio (macOS, Windows, Linux), hecho con Rust
 - **Barra lateral** con tres pestañas: Archivos (crear, renombrar, mover y enviar a la papelera con clic derecho), Esquema (títulos del documento) y Buscar (texto en toda la carpeta). Sin carpeta abierta muestra los recientes.
 - Buscar y reemplazar, apertura rápida difusa, modo lectura, modo sin distracciones, ancho de línea y tamaño de letra configurables, autoguardado opcional.
 - Pegar o arrastrar imágenes las copia a `assets/` junto al documento.
-- Exportar a HTML autónomo, imprimir / PDF y copiar como HTML.
+- Exportar a PDF (A4) y a HTML autónomo, imprimir y copiar como HTML. Los márgenes de impresión y PDF se configuran en Preferencias (por defecto, A4 clásico: 2,5 cm arriba y abajo, 3 cm a los costados).
 - Abre `.md` con doble clic desde el sistema o arrastrándolos a la ventana; recarga el archivo si otro programa lo cambia.
 - Un archivo abierto y no modificado nunca se reescribe; los montos como `$ 45.000` se conservan tal cual.
 - Temas: Sistema, Claro, Oscuro, Nord y Sepia. El documento solo usa tipografía: sin colores ajenos al markdown.
@@ -29,7 +29,7 @@ Especificación completa: [docs/especificaciones.md](docs/especificaciones.md).
 | Ctrl/Cmd+B / I / K | Negrita / cursiva / enlace |
 | Ctrl/Cmd+1…6 | Título de nivel 1…6 |
 | Ctrl/Cmd+ + / − / 0 | Tamaño de letra |
-| Ctrl/Cmd+Shift+P | Imprimir / PDF |
+| Ctrl/Cmd+Shift+P | Imprimir |
 | Ctrl/Cmd+Shift+C | Copiar como HTML |
 | Ctrl/Cmd+\ | Mostrar/ocultar panel lateral |
 | F11 (Esc para salir) | Modo sin distracciones |

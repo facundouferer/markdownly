@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { Margins } from "./settings";
 
 /** Typed wrappers for the Rust commands (src-tauri/src/lib.rs). */
 
@@ -23,6 +24,10 @@ export const api = {
     invoke<string>("save_asset", { docPath, fileName, bytes: Array.from(bytes) }),
   copyAsset: (docPath: string, sourcePath: string) => invoke<string>("copy_asset", { docPath, sourcePath }),
   renderHtml: (source: string) => invoke<string>("render_html", { source }),
+  /** Native A4 PDF export. Rejects with "unsupported" where the platform has none (Linux). */
+  exportPdf: (path: string, margins: Margins) => invoke<void>("export_pdf", { path, margins }),
+  /** Native print dialog with margins (macOS). Rejects with "unsupported" elsewhere. */
+  printPage: (margins: Margins) => invoke<void>("print_page", { margins }),
   takePendingPaths: () => invoke<string[]>("take_pending_paths"),
 };
 

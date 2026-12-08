@@ -1,6 +1,7 @@
 mod assets;
 mod files;
 mod open_paths;
+mod pdf;
 mod render;
 
 use files::{SearchHit, TreeNode};
@@ -135,7 +136,9 @@ pub fn run() {
             save_asset,
             copy_asset,
             render_html,
-            take_pending_paths
+            take_pending_paths,
+            pdf::export_pdf,
+            pdf::print_page
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");

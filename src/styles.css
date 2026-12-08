@@ -311,6 +311,10 @@ body.read-only #readonly { color: var(--accent); border-color: var(--accent); }
 .settings-panel label, .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .settings-panel select { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); }
 .settings-panel .check { justify-content: flex-start; }
+.settings-panel .margins { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.settings-panel .margins legend { padding: 0 4px; color: var(--muted, var(--fg)); font-size: 12px; }
+.settings-panel .margins input { width: 56px; font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.settings-panel .link-btn { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 12px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; }
 .stepper output { min-width: 3em; text-align: center; }
 

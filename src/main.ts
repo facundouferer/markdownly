@@ -24,7 +24,7 @@ import {
   pushRecent,
   resolveRelative,
 } from "./paths";
-import { FONT_SCALE, LINE_WIDTHS, clampScale, parseSettings, type Settings } from "./settings";
+import { DEFAULT_MARGINS, FONT_SCALE, LINE_WIDTHS, MARGIN_MAX_MM, clampScale, marginsCss, parseSettings, type Margins, type Settings } from "./settings";
 import { saveDecision } from "./savepolicy";
 import { countStats } from "./stats";
 import { THEME_CHOICES, parseThemeChoice, resolveTheme, type ThemeChoice } from "./themes";
@@ -669,13 +669,14 @@ async function copyAsHtml() {
   }
 }
 
-async function printDocument() {
+/** Shows the printable document (design mode, print styles) while `run` prints it. */
+async function withPrintableDocument(run: () => Promise<void>) {
   const previous = state.mode;
   if (previous === "code") await setMode("design");
   document.body.classList.add("printing");
   try {
     await new Promise((r) => setTimeout(r, 300)); // let diagrams and images settle
-    window.print();
+    await run();
   } finally {
     setTimeout(() => {
       document.body.classList.remove("printing");
@@ -684,9 +685,46 @@ async function printDocument() {
   }
 }
 
+const isUnsupported = (err: unknown) => errorText(err) === "unsupported";
+
+async function printDocument() {
+  await withPrintableDocument(async () => {
+    try {
+      await api.printPage(settings.margins);
+    } catch (err) {
+      if (isUnsupported(err)) window.print(); // margins come from the @page rule
+      else if (errorText(err) !== "cancelled") await showError(`No se pudo imprimir\n${errorText(err)}`);
+    }
+  });
+}
+
+async function exportPdf() {
+  const title = state.path ? baseName(state.path).replace(/\.[^.]+$/, "") : "documento";
+  const target = await saveDialog({
+    title: "Exportar PDF",
+    defaultPath: state.path ? state.path.replace(/\.[^.\\/]+$/, ".pdf") : `${title}.pdf`,
+    filters: [{ name: "PDF", extensions: ["pdf"] }],
+  });
+  if (!target) return;
+  await withPrintableDocument(async () => {
+    try {
+      await api.exportPdf(target, settings.margins);
+      flash(`Exportado: ${baseName(target)}`);
+    } catch (err) {
+      if (isUnsupported(err)) {
+        flash("Elegí «Imprimir a archivo» (PDF) en el diálogo de impresión.", 6000);
+        window.print();
+      } else {
+        await showError(`No se pudo exportar el PDF\n${errorText(err)}`);
+      }
+    }
+  });
+}
+
 $<HTMLButtonElement>("#export").addEventListener("click", (e) =>
   showMenu(e.currentTarget as HTMLElement, [
-    { label: "Imprimir / Exportar PDF…", shortcut: "Ctrl/Cmd+Shift+P", action: () => void printDocument() },
+    { label: "Exportar PDF…", action: () => void exportPdf() },
+    { label: "Imprimir…", shortcut: "Ctrl/Cmd+Shift+P", action: () => void printDocument() },
     { label: "Exportar HTML…", action: () => void exportHtml() },
     { label: "Copiar como HTML", shortcut: "Ctrl/Cmd+Shift+C", action: () => void copyAsHtml() },
   ]),
@@ -698,6 +736,9 @@ const settingsPanel = $<HTMLElement>("#settings-panel");
 const lineWidthSelect = $<HTMLSelectElement>("#set-line-width");
 const autosaveBox = $<HTMLInputElement>("#set-autosave");
 lineWidthSelect.append(...LINE_WIDTHS.map((w) => new Option(w.label, w.id)));
+const marginInputs = [...document.querySelectorAll<HTMLInputElement>("#set-margins input[data-side]")];
+/** `@page` rule with the configured margins (used by window.print). */
+const pageStyle = document.head.appendChild(document.createElement("style"));
 
 function applySettings() {
   const width = LINE_WIDTHS.find((w) => w.id === settings.lineWidth)!;
@@ -705,6 +746,8 @@ function applySettings() {
   document.documentElement.style.setProperty("--doc-scale", String(settings.fontScale));
   lineWidthSelect.value = settings.lineWidth;
   autosaveBox.checked = settings.autosave;
+  marginInputs.forEach((input) => (input.value = String(settings.margins[input.dataset.side as keyof Margins])));
+  pageStyle.textContent = marginsCss(settings.margins);
   $<HTMLOutputElement>("#font-value").value = `${Math.round(settings.fontScale * 100)}%`;
   localStorage.setItem("settings", JSON.stringify(settings));
   code.view.requestMeasure();
@@ -718,6 +761,19 @@ function setFontScale(scale: number) {
 
 lineWidthSelect.addEventListener("change", () => {
   settings = { ...settings, lineWidth: lineWidthSelect.value as Settings["lineWidth"] };
+  applySettings();
+});
+marginInputs.forEach((input) =>
+  input.addEventListener("change", () => {
+    const side = input.dataset.side as keyof Margins;
+    const value = Number(input.value);
+    const valid = input.value.trim() !== "" && Number.isFinite(value) && value >= 0 && value <= MARGIN_MAX_MM;
+    if (valid) settings = { ...settings, margins: { ...settings.margins, [side]: value } };
+    applySettings(); // an invalid entry is reverted to the stored value
+  }),
+);
+$<HTMLButtonElement>("#margins-reset").addEventListener("click", () => {
+  settings = { ...settings, margins: { ...DEFAULT_MARGINS } };
   applySettings();
 });
 autosaveBox.addEventListener("change", () => {

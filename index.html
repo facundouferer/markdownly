@@ -78,6 +78,14 @@
         </span>
       </div>
       <label class="check"><input type="checkbox" id="set-autosave" /> Autoguardado</label>
+      <fieldset class="margins" id="set-margins">
+        <legend>Márgenes de impresión y PDF (mm)</legend>
+        <label>Superior <input type="number" min="0" max="100" step="1" data-side="top" /></label>
+        <label>Inferior <input type="number" min="0" max="100" step="1" data-side="bottom" /></label>
+        <label>Izquierdo <input type="number" min="0" max="100" step="1" data-side="left" /></label>
+        <label>Derecho <input type="number" min="0" max="100" step="1" data-side="right" /></label>
+        <button type="button" class="link-btn" id="margins-reset">Restablecer A4 (2,5 / 3 cm)</button>
+      </fieldset>
     </div>
 
     <script type="module" src="/src/main.ts"></script>
