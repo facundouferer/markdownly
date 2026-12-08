@@ -25,6 +25,9 @@
   },
   "bundle": {
     "active": true,
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "copyright": "© 2026 Los autores de Markdownly. Software libre bajo la licencia GPL-3.0.",
     "targets": "all",
     "icon": [
       "icons/32x32.png",

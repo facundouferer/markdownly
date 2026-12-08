@@ -115,7 +115,7 @@ Principios que se derivan:
 | A1 | Selector de tema: Sistema, Claro, Oscuro, Nord, Sepia; la elección se recuerda | Typora, Obsidian | P1 | ✅ |
 | A2 | Tamaño de fuente y zoom (Ctrl/Cmd + / −) | Todas | P2 | ✅ |
 | A3 | Barra de herramientas solo con íconos y tooltips | — | P1 | ✅ |
-| A4 | Barra de estado: "© 2026 Markdownly. Todos los derechos reservados." | — | P1 | ✅ |
+| A4 | Barra de estado: "Markdownly es software libre · Licencia GPL-3.0 · © 2026 los autores de Markdownly" | — | P1 | ✅ |
 
 ## 8. Plataforma, rendimiento y seguridad
 

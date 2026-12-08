@@ -11,6 +11,10 @@
 
 <p align="center">
   <a href="https://github.com/facundouferer/markdownly/releases/latest"><strong>⬇ Descargar la última versión</strong></a>
+  ·
+  <a href="#software-libre"><strong>Software libre (GPL-3.0)</strong></a>
+  ·
+  <a href="CONTRIBUTING.md"><strong>Contribuir</strong></a>
 </p>
 
 ![Markdownly en modo Diseño: el documento con tablas y tareas, y el panel de archivos de la carpeta](docs/capturas/01-diseno.png)
@@ -22,6 +26,8 @@ Markdownly abre tus archivos `.md` y los muestra **formateados**: títulos, tabl
 Cuando necesitás el texto crudo, un botón (o <kbd>Ctrl/Cmd</kbd>+<kbd>E</kbd>) te lleva al **modo Código**. Nunca hay dos paneles lado a lado: siempre ves una sola cosa, a pantalla completa.
 
 Tus archivos siguen siendo Markdown común: no hay formatos propios, cuentas ni nube. Lo que guardás se puede abrir con cualquier otro editor.
+
+Y Markdownly es **software libre**: el código es de todos, y cualquiera puede usarlo, estudiarlo, mejorarlo y compartirlo.
 
 ## Lo que podés hacer
 
@@ -140,6 +146,40 @@ npm run tauri build -- --runner cargo-xwin --target x86_64-pc-windows-msvc
 
 La especificación completa de funciones está en [docs/especificaciones.md](docs/especificaciones.md).
 
+## Software libre
+
+Markdownly es **software libre**, publicado bajo la [Licencia Pública General de GNU, versión 3 o posterior (GPL-3.0-or-later)](LICENSE). Eso te garantiza cuatro libertades:
+
+0. **Usar** el programa para lo que quieras, sin pagar y sin pedir permiso: en tu casa, en la escuela o en tu empresa.
+1. **Estudiar** cómo funciona y adaptarlo a tus necesidades: todo el código fuente está en este repositorio.
+2. **Compartir** copias con quien quieras, gratis o cobrando la distribución.
+3. **Mejorarlo** y publicar tus versiones modificadas para que todos se beneficien.
+
+A cambio, la licencia pide una sola cosa: **que esas libertades se mantengan**. Si distribuís Markdownly o una versión modificada, tenés que:
+
+- entregar también el código fuente (o indicar dónde conseguirlo);
+- publicarla con esta misma licencia, GPL-3.0 o posterior;
+- conservar los avisos de copyright y de licencia, e indicar qué cambiaste.
+
+Así, cada mejora que alguien haga vuelve a la comunidad, y nadie puede tomar el código para cerrarlo. Usar la app o modificarla para vos mismo, sin distribuirla, no te obliga a nada.
+
+Markdownly se ofrece **sin ninguna garantía**, en la medida que lo permita la ley. Los detalles completos están en el archivo [LICENSE](LICENSE).
+
+Las bibliotecas que usa (Tauri, Milkdown, CodeMirror, Mermaid, KaTeX, entre otras) tienen sus propias licencias libres (MIT, Apache-2.0, BSD, MPL-2.0), todas compatibles con la GPL-3.0.
+
+## Contribuir
+
+¡Toda ayuda suma! Podés:
+
+- **Reportar un error o proponer una idea** en [Issues](https://github.com/facundouferer/markdownly/issues).
+- **Mejorar el código o la documentación** con un pull request.
+- **Probar la app en tu sistema**, sobre todo en Windows y Linux, y contar cómo te fue.
+- **Compartirla** con quien la pueda aprovechar.
+
+La guía para empezar está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licencia
 
-© 2026 Markdownly. Todos los derechos reservados.
+Copyright © 2026 los autores de Markdownly.
+
+Este programa es software libre: podés redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o (a tu elección) cualquier versión posterior. Este programa se distribuye con la esperanza de que sea útil, pero **SIN NINGUNA GARANTÍA**; ni siquiera la garantía implícita de COMERCIABILIDAD o APTITUD PARA UN PROPÓSITO PARTICULAR. Consultá la [Licencia Pública General de GNU](LICENSE) para más detalles.
