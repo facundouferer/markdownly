@@ -1,6 +1,6 @@
 [package]
 name = "markdownly"
-version = "0.2.1"
+version = "0.2.2"
 license = "GPL-3.0-or-later"
 description = "Markdown viewer and editor"
 edition = "2021"
