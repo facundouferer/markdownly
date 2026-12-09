@@ -88,4 +88,9 @@ describe("CodeEditor", () => {
     editor.insertImage("assets/mi foto.png", "foto");
     expect(editor.text()).toBe("![foto](<assets/mi foto.png>)");
   });
+
+  it("enables line wrapping in code mode", () => {
+    const editor = make("const x = 1;");
+    expect(editor.view.dom.querySelector(".cm-content")?.classList.contains("cm-lineWrapping")).toBe(true);
+  });
 });

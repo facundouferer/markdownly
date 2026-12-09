@@ -52,7 +52,7 @@ body{max-width:80ch;margin:2.5rem auto;padding:0 1.25rem;font:16px/1.65 -apple-s
 h1,h2,h3,h4,h5,h6{line-height:1.25;margin:1.6em 0 .6em}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.25em}
 a{color:inherit;text-decoration:underline}img,svg{max-width:100%}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f3f3f3;padding:.1em .3em;border-radius:4px}
-pre{background:#f3f3f3;padding:1em;border-radius:6px;overflow:auto}pre code{background:none;padding:0}
+pre{background:#f3f3f3;padding:1em;border-radius:6px;max-width:100%;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}pre code{background:none;padding:0}
 blockquote{margin:0 0 1em;padding:0 1em;border-left:3px solid #ccc;color:#555}
 table{border-collapse:collapse;margin:0 0 1em}th,td{border:1px solid #ccc;padding:.35em .8em}
 hr{border:0;border-top:1px solid #ccc;margin:2em 0}.diagram{text-align:center;margin:1em 0}

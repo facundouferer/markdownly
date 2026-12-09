@@ -48,7 +48,7 @@ const appWindow = getCurrentWindow();
 const WELCOME =
   "# Bienvenido a Markdownly\n\nAbrí una **carpeta** o un **archivo** markdown para empezar. " +
   "Podés escribir directamente acá; el botón **</>** de arriba a la derecha muestra el markdown.\n\n" +
-  "| Atajo | Acción |\n| --- | --- |\n| Ctrl/Cmd+S | Guardar |\n| Ctrl/Cmd+O | Abrir archivo |\n" +
+  "| Atajo | Acción |\n| --- | --- |\n| Ctrl/Cmd+N | Nuevo archivo |\n| Ctrl/Cmd+S | Guardar |\n| Ctrl/Cmd+O | Abrir archivo |\n" +
   "| Ctrl/Cmd+P | Apertura rápida |\n| Ctrl/Cmd+Shift+O | Abrir carpeta |\n| Ctrl/Cmd+E | Alternar Diseño / Código |\n" +
   "| Ctrl/Cmd+F | Buscar y reemplazar |\n| Ctrl/Cmd+Shift+F | Buscar en la carpeta |\n| F11 | Modo sin distracciones |\n";
 
@@ -329,9 +329,9 @@ function rememberRecent(path: string) {
   sidebar.setRecents(state.recents);
 }
 
-async function openFile(path: string, opts: { force?: boolean } = {}): Promise<boolean> {
+async function openFile(path: string, opts: { force?: boolean; confirmed?: boolean } = {}): Promise<boolean> {
   if (!opts.force && path === state.path) return true;
-  if (!(await confirmDiscard())) return false;
+  if (!opts.confirmed && !(await confirmDiscard())) return false;
   try {
     const text = await api.readFile(path);
     state.path = path;
@@ -427,6 +427,7 @@ async function newFile() {
     setSidebarVisible(true);
     return sidebar.startCreate("file");
   }
+  if (!(await confirmDiscard())) return;
   const path = await saveDialog({
     title: "Nuevo archivo",
     defaultPath: "nuevo.md",
@@ -438,7 +439,7 @@ async function newFile() {
   } catch {
     /* it already exists: just open it */
   }
-  await openFile(path);
+  await openFile(path, { confirmed: true });
 }
 
 /** Paths that were renamed/moved: keep the open document pointing at them. */
@@ -466,6 +467,7 @@ const sidebar = new Sidebar($<HTMLElement>("#sidebar"), {
   openFile: (path) => void openFile(path),
   openFolder: () => void pickFolder(),
   closeFolder: () => closeFolder(),
+  newFile: () => void newFile(),
   searchFolder: (query) => api.searchFolder(state.root!, query),
   openSearchHit: (hit: SearchHit, query: string) => void openSearchHit(hit, query),
   revealHeading: (index, item) => activeEditor().revealHeading(index, item.line),
@@ -858,6 +860,7 @@ designEl.addEventListener("click", (e) => {
 toggleBtn.addEventListener("click", () => void setMode(state.mode === "design" ? "code" : "design"));
 readonlyBtn.addEventListener("click", () => setReadOnly(!state.readOnly));
 $<HTMLButtonElement>("#open-folder").addEventListener("click", () => void pickFolder());
+$<HTMLButtonElement>("#new-file").addEventListener("click", () => void newFile());
 $<HTMLButtonElement>("#open-file").addEventListener("click", () => void pickFile());
 $<HTMLButtonElement>("#find").addEventListener("click", () => findBar.open());
 $<HTMLButtonElement>("#focus-mode").addEventListener("click", () => void setFocusMode(!inFocusMode()));

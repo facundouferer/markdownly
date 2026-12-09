@@ -13,6 +13,8 @@ describe("standaloneDocument", () => {
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
     expect(html).toContain("<title>Notas &lt;b&gt; &amp; &quot;x&quot;</title>");
     expect(html).toContain("<p>hola</p>");
+    expect(html).toContain("white-space:pre-wrap");
+    expect(html).toContain("overflow-x:hidden");
     expect(html).not.toMatch(/<link|<script/);
   });
 

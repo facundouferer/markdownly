@@ -12,6 +12,7 @@ import type { EditorView } from "@milkdown/kit/prose/view";
 import type { Node as PMNode } from "@milkdown/kit/prose/model";
 import { languages } from "@codemirror/language-data";
 import { oneDark } from "@codemirror/theme-one-dark";
+import { EditorView as CodeMirrorView } from "@codemirror/view";
 import { fixSerializedMarkdown } from "../serialize";
 import { protectCurrency, restoreCurrency } from "../math";
 import type { EditorAdapter, FindTarget } from "./types";
@@ -65,6 +66,7 @@ export class DesignEditor implements EditorAdapter {
           renderPreview: opts.renderPreview as never,
           languages,
           theme: opts.dark ? oneDark : [],
+          extensions: [CodeMirrorView.lineWrapping],
           searchPlaceholder: "Buscar lenguaje…",
           noResultText: "Sin resultados",
           previewLabel: "Vista previa",

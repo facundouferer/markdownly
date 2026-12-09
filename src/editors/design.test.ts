@@ -98,4 +98,23 @@ describe("DesignEditor", () => {
     const { editor } = await make(body);
     expect(editor.markdown()).toBe(body);
   });
+
+  it("enables line wrapping on fenced code blocks so they respect margins without horizontal scroll", async () => {
+    const body = "```ts\nconst longLine = 'a'.repeat(200);\n```\n";
+    const { editor, root } = await make(body);
+    const view = (editor as unknown as { view: import("@milkdown/kit/prose/view").EditorView }).view;
+    let codePos = -1;
+    view.state.doc.descendants((node, pos) => {
+      if (node.type.name === "code_block") {
+        codePos = pos;
+        return false;
+      }
+      return true;
+    });
+    expect(codePos).toBeGreaterThanOrEqual(0);
+    const { NodeSelection } = await import("@milkdown/kit/prose/state");
+    view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, codePos)));
+    const cmContent = root.querySelector(".milkdown-code-block .cm-content");
+    expect(cmContent?.classList.contains("cm-lineWrapping")).toBe(true);
+  });
 });
